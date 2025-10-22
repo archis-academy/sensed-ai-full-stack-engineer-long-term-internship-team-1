@@ -1,0 +1,95 @@
+// Proje değişkenlerini ve fonksiyonlarını import et
+@use '@styles/variables' as var;
+@use '@styles/functions' as func;
+
+/*
+ * Dış sarmalayıcı (.secondaryHeader)
+ * Sorumluluğu: Arka plan, 100% genişlik, yükseklik, alt çizgi
+ */
+.secondaryHeader {
+  // Değişkenleri kullan
+  background-color: var.$color-bg-subtle; // #f8f9fa yerine
+  border-bottom: func.pxToRem(1) solid var.$color-border-light; // 1px #e0e0e0 yerine
+  width: 100%;
+  
+  // 'px' değerlerini 'pxToRem' fonksiyonu ile 'rem'e çevir
+  height: func.pxToRem(40);
+}
+
+/*
+ * İç container (.container)
+ * Sorumluluğu: Responsive padding ve flex yerleşimi
+ */
+.container {
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* Varsayılan: Geniş Ekran (1920px) */
+  padding: func.pxToRem(12) func.pxToRem(240);
+}
+
+/*
+ * İçerik grupları (Sol/Sağ)
+ * Sorumluluğu: Öğelerin kendi içindeki yerleşimi
+ */
+.contactGroup {
+  display: flex;
+  align-items: center;
+  gap: func.pxToRem(24); // Öğeler arası boşluk (örn: tel ve email arası)
+
+  a,
+  span {
+    color: var.$color-text-secondary; // #333 yerine
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: func.pxToRem(8); // İkon ile metin arası boşluk
+
+    // Yazı tipi değişkenlerini kullan
+    font-family: var.$primary-font;
+    font-size: func.pxToRem(14); // 14px için özel bir değişken yoksa
+    font-weight: var.$font-regular;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
+/*
+ * ==========================================
+ * RESPONSIVE MEDIA SORGULARI
+ * ==========================================
+ */
+
+/* * Orta Ekran (1440px)
+ * Değişkeni doğrudan @media sorgusunda kullan
+ */
+@media (max-width: var.$desktop-l) { // 1440px
+  .container {
+    padding: func.pxToRem(12) func.pxToRem(72);
+  }
+}
+
+/* * Mobil Ekran (768px)
+ */
+@media (max-width: var.$tablet-m) { // 768px
+  .secondaryHeader {
+    // İçerik sığmayacağı için yüksekliği otomatik yap
+    height: auto;
+  }
+
+  .container {
+    flex-direction: column; // Grupları alt alta yığ
+    align-items: flex-start; // Sola yasla
+    padding: func.pxToRem(12) func.pxToRem(32); // Mobil için padding
+    gap: func.pxToRem(12); // İki grup arası (adres ve tel/mail) boşluk
+  }
+
+  .contactGroup {
+    gap: func.pxToRem(12); // Alt alta gelen linkler arası boşluk
+  }
+}
